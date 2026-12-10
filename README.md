@@ -42,6 +42,8 @@
 
 ## 2. 架构总览
 
+![ArtPI Architecture](assets/svg/artpi_v3.svg)
+
 ```text
 ┌────────────────────────────────────────────────────────────────────────┐
 │ 宿主交互层 (Host / adb shell 终端)                                      │
@@ -103,7 +105,8 @@ impl_glm/
 │   └── artpi_repl.py            # Python 宿主端 REPL 客户端
 ├── external/                    # xdl (linker 绕过) / xz-embedded / frida-gum / qbdi / magic_enum / dexter (slicer)
 ├── assets/                      # 静态展示资源
-│   └── screenshots/             # 实机交互运行效果截图
+│   ├── screenshots/             # 实机交互运行效果截图
+│   └── svg/                     # 架构与跨层执行矢量图
 └── prebuild/                    # 构建产物 (libartpi.so / libartpi_static.a / libartpi_agent.so / artpi-cli)
 ```
 
@@ -217,6 +220,9 @@ ArtPI 注入目标进程后，通过终端进入内置 QuickJS REPL 即可获得
 
 ### 5.4 跨层树形调用链路追踪 (`Trace.unified` / `trace`)
 全栈贯通 Java 解释执行与 Native C/C++ 机器码，遇到 JNI 边界自动交接，输出连贯的跨层调用链路树：
+
+![Java-JNI Cross-Layer Execution Sequence](assets/svg/artpi_cross_exec.svg)
+
 - **跨层追踪启动与跨边界交接**：
 ![Cross Trace Start](assets/screenshots/cross_trace_start.png)
 - **跨层完整链路执行树**：

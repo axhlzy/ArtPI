@@ -42,6 +42,8 @@ Target Platform: **Android 7.0 ~ 15 (arm64-v8a)**, root privileges required for 
 
 ## 2. Architecture Overview
 
+![ArtPI Architecture](assets/svg/artpi_v3.svg)
+
 ```text
 ┌────────────────────────────────────────────────────────────────────────┐
 │ Host Interactive Layer (Host / adb shell terminal)                     │
@@ -104,7 +106,8 @@ impl_glm/
 │   └── artpi_repl.py            # Python host REPL client
 ├── external/                    # xdl (linker namespace bypass) / xz-embedded / frida-gum / qbdi / magic_enum / dexter (slicer)
 ├── assets/                      # Static resources
-│   └── screenshots/             # Terminal session and feature showcase screenshots
+│   ├── screenshots/             # Terminal session and feature showcase screenshots
+│   └── svg/                     # Architecture and cross-layer execution vector diagrams
 └── prebuild/                    # Build outputs (libartpi.so / libartpi_static.a / libartpi_agent.so / artpi-cli)
 ```
 
@@ -188,6 +191,9 @@ Hook every non-abstract method of a target class in one command with automatic c
 
 ### 5.4 Cross-Layer Unified Call Tree Tracing (`Trace.unified` / `trace`)
 Seamlessly trace calls across Dalvik bytecode and native C/C++ machine code with automatic JNI delegation:
+
+![Java-JNI Cross-Layer Execution Sequence](assets/svg/artpi_cross_exec.svg)
+
 - **Trace Initialization and Boundary Delegation**:
 ![Cross Trace Start](assets/screenshots/cross_trace_start.png)
 - **Complete Cross-Layer Execution Tree**:
